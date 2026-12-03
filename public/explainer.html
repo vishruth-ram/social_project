@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bankai of Banking | Economics Explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Palette and type: deep ink-blue, mint and saffron accents. Dark only, by choice. */
+:root{
+  --bg:#0B1620; --bg-2:#10202B; --card:#152A3A; --card-2:#1B3446; --line:#26435A;
+  --text:#E8EFF2; --muted:#A9BFCB; --mint:#7FD1B0; --saffron:#F2A93B; --coral:#E8836A; --sky:#7AB8E6;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:400 18px/1.6 var(--body);overflow:hidden;color-scheme:dark;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,8.4vw,116px);letter-spacing:-.025em}
+h2{font-size:clamp(34px,4.6vw,62px);letter-spacing:-.02em;margin-bottom:18px}
+h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:10px}
+p{margin:0 0 14px;max-width:68ch}
+.kicker{font:600 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.18em;color:var(--mint);margin-bottom:22px;display:block}
+.lede{font-size:clamp(19px,1.9vw,22px);color:var(--muted);max-width:62ch;margin-bottom:28px}
+.muted{color:var(--muted)}
+.note{font:400 14px/1.5 var(--mono);color:var(--muted);margin-top:26px;max-width:80ch}
+.hl{color:var(--saffron)}
+
+/* Top bar */
+.topbar{position:fixed;top:0;left:0;right:0;height:60px;display:flex;align-items:center;gap:18px;padding:0 clamp(16px,3vw,40px);background:rgba(11,22,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.brand{font:700 16px var(--display);letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--mint)}
+.count{font:600 13px var(--mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--mint),var(--saffron));transition:width .45s ease}
+
+.btn{font:600 14px var(--mono);color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:border-color .2s,background .2s,color .2s;white-space:nowrap}
+.btn:hover{border-color:var(--mint);color:var(--mint)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.solid{background:var(--mint);border-color:var(--mint);color:#06211A}
+.btn.solid:hover{background:#9BE3C6;color:#06211A}
+.btn.on,.btn[aria-pressed="true"]{border-color:var(--saffron);color:var(--saffron)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+/* Slides */
+.deck{position:fixed;top:60px;bottom:64px;left:0;right:0}
+.slide{position:absolute;inset:0;overflow:auto;padding:clamp(24px,4vh,56px) clamp(20px,6vw,96px) 40px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease,visibility .45s;background:
+  radial-gradient(1100px 500px at 90% -10%,rgba(127,209,176,.07),transparent 60%),
+  radial-gradient(900px 500px at -10% 110%,rgba(242,169,59,.06),transparent 60%),var(--bg)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.wrap{max-width:1180px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.wrap.top{justify-content:flex-start;padding-top:8px}
+
+/* Dots */
+.dots{position:fixed;right:clamp(12px,2.4vw,30px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:9}
+.dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--saffron);border-color:var(--saffron)}
+.dots button:hover{border-color:var(--mint)}
+@media (max-width:760px){.dots{display:none}}
+
+/* Layout helpers */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:900px){.grid3,.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media (max-width:560px){.grid3,.grid4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:#3A6584}
+.card .tag{font:600 12px var(--mono);color:var(--saffron);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;display:block}
+.card p{color:var(--muted);font-size:16px;margin:0}
+.card .why{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;color:var(--text)}
+.card .why b{color:var(--mint);font-weight:700}
+
+/* Callout: a plain-language summary box */
+.callout{margin-top:26px;padding:18px 22px;border-radius:14px;background:var(--card-2);border-left:4px solid var(--saffron);font-size:18px;max-width:80ch}
+.callout b{color:var(--saffron)}
+
+/* Cover */
+.cover-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{font:600 14px var(--body);padding:9px 16px;border-radius:999px;background:rgba(127,209,176,.1);color:var(--mint);border:1px solid rgba(127,209,176,.3)}
+.cta-row{display:flex;gap:14px;align-items:center;margin-top:40px;flex-wrap:wrap}
+.hint{font:400 13px var(--mono);color:var(--muted)}
+
+/* Map */
+.map-card{text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.map-card h3{color:var(--text)}
+.map-card .num{font:600 13px var(--mono);color:var(--mint);display:block;margin-bottom:14px}
+
+/* Economy loop */
+.loop-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+@media (max-width:900px){.loop-wrap{grid-template-columns:1fr}}
+.node{cursor:pointer}
+.node circle{fill:var(--card-2);stroke:var(--line);stroke-width:2;transition:stroke .2s,fill .2s}
+.node:hover circle,.node.on circle{stroke:var(--saffron)}
+.node.on circle{fill:#23415A}
+.node text{font:700 17px var(--display);fill:var(--text);pointer-events:none}
+.flow{fill:none;stroke:var(--mint);stroke-width:3;stroke-dasharray:9 7;animation:flow 1.4s linear infinite}
+.flow.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.detail{min-height:170px}
+.detail h3{color:var(--saffron)}
+
+/* Flip cards */
+.flip{perspective:1100px;background:none;border:0;padding:0;width:100%;height:270px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed="true"] .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:24px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;background:var(--card)}
+.face.back{transform:rotateY(180deg);background:var(--card-2);border-color:var(--saffron)}
+.face .big{font:700 46px var(--display);color:var(--mint)}
+.face p{color:var(--muted);font-size:16px;margin:0}
+.flip:hover .face.front{border-color:#3A6584}
+.hintline{font:400 13px var(--mono);color:var(--muted);margin-top:14px}
+
+/* Examples */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px;min-height:180px}
+.ex[hidden]{display:none}
+.ex .cat{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--sky)}
+.ex h3{font-size:21px;margin:4px 0 0}
+.ex .where{font:600 14px var(--body);color:var(--saffron)}
+.ex p{color:var(--muted);font-size:15px;margin:0}
+.ex .gain{margin-top:auto;font-size:14px;color:var(--mint)}
+
+/* Impacts */
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:18px;align-items:center;width:100%;padding:18px 22px;cursor:pointer}
+.row>button:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.row>button:hover{background:rgba(127,209,176,.04)}
+.row .t{font:700 19px var(--display)}
+.row .c{color:var(--coral);font-size:15px}
+.row .p{color:var(--mint);font-size:15px}
+.row .chev{font:600 18px var(--mono);color:var(--muted);transition:transform .3s}
+.row[data-open] .chev{transform:rotate(90deg)}
+.panel{display:none;padding:0 22px 22px}
+.row[data-open] .panel{display:block}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bar-l{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;font-size:14px;color:var(--muted)}
+.bar{height:14px;border-radius:999px;background:var(--bg-2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;transition:width .6s ease}
+.bar.c i{background:var(--coral)}
+.bar.p i{background:var(--mint)}
+@media (max-width:760px){.row>button{grid-template-columns:1fr auto}.row .c,.row .p{grid-column:1/-1}}
+
+/* Change */
+.chain{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.link{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:12px;background:var(--bg-2);border:1px dashed var(--line);opacity:.45;transition:opacity .5s,border-color .5s,transform .5s}
+.link.on{opacity:1;border-style:solid;border-color:var(--saffron);transform:translateX(4px)}
+.link b{font:700 22px var(--mono);color:var(--saffron);min-width:34px}
+
+/* Factors */
+.factor{min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.factor .ix{font:600 13px var(--mono);color:var(--mint)}
+
+/* Stock */
+.panel-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px)}
+.ctrl{display:grid;gap:24px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.ctrl .help{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px}
+.ctrl output{font:600 15px var(--mono);color:var(--saffron)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:var(--line);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--mint);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--mint)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--mint);border:3px solid var(--bg)}
+.meter{position:relative;height:18px;border-radius:999px;background:linear-gradient(90deg,var(--coral),#3A4B55 50%,var(--mint));margin:8px 0 6px}
+.meter .needle{position:absolute;top:-8px;width:4px;height:34px;background:var(--text);border-radius:3px;transform:translateX(-50%);transition:left .35s ease;box-shadow:0 0 0 2px var(--bg)}
+.meter-scale{display:flex;justify-content:space-between;font:400 12px var(--mono);color:var(--muted)}
+.verdict{font:700 clamp(26px,3vw,36px) var(--display);margin:22px 0 8px}
+.verdict.up{color:var(--mint)}
+.verdict.down{color:var(--coral)}
+.verdict.flat{color:var(--saffron)}
+.mood-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:760px){.mood-grid{grid-template-columns:1fr}}
+.mood{border-top:4px solid var(--c)}
+.mood h3{color:var(--c)}
+.divbox{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media (max-width:760px){.divbox{grid-template-columns:1fr}}
+.stack{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:14px}
+.stack i{height:56px;border-radius:8px;background:var(--mint);transition:opacity .3s;opacity:1}
+.stack i.off{opacity:.12}
+.risk-bar{height:22px;border-radius:999px;background:var(--bg-2);overflow:hidden;margin-top:6px}
+.risk-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--saffron));border-radius:999px;transition:width .4s ease}
+.flow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:f;margin-top:4px}
+@media (max-width:900px){.flow-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.flow-steps{grid-template-columns:1fr}}
+.flow-steps .card{border-radius:0}
+.flow-steps .card:first-child{border-radius:16px 0 0 16px}
+.flow-steps .card:last-child{border-radius:0 16px 16px 0}
+@media (max-width:900px){.flow-steps .card:first-child{border-radius:16px 16px 0 0}.flow-steps .card:last-child{border-radius:0 0 16px 16px}}
+
+/* Decide */
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s,background .2s}
+.step:hover{border-color:#3A6584}
+.step[aria-selected="true"]{border-color:var(--saffron);background:var(--card-2)}
+.step:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.step .n{font:700 15px var(--mono);color:var(--mint);width:26px}
+.step .lbl{font:700 17px var(--display)}
+.decide-panel{min-height:300px;display:flex;flex-direction:column}
+.decide-panel .q{font:700 clamp(24px,2.6vw,32px) var(--display);margin:10px 0 16px;color:var(--text)}
+.decide-panel .tip{color:var(--muted);font-size:17px;max-width:60ch}
+.decide-nav{display:flex;gap:10px;margin-top:auto;padding-top:24px}
+.progress-steps{display:flex;gap:6px;margin-top:14px}
+.progress-steps i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.progress-steps i.done{background:var(--mint)}
+
+/* Simulator */
+.sim-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+@media (max-width:900px){.sim-flow{grid-template-columns:1fr}.sim-flow .arr{display:none}}
+.sim-flow .arr{align-self:center;font:700 26px var(--mono);color:var(--saffron)}
+.calc-out{font:700 clamp(30px,4vw,44px) var(--display);color:var(--saffron);margin:6px 0}
+.calc-line{font:400 14px/1.6 var(--mono);color:var(--muted)}
+
+/* Moves */
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabpanel[hidden]{display:none}
+.checks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.checks li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;background:var(--mint)}
+.traps li::before{background:var(--coral)}
+.checks li span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+
+/* Takeaways */
+.take{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;counter-reset:t}
+.take li{counter-increment:t;display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;padding:18px 22px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:19px}
+.take li::before{content:counter(t,decimal-leading-zero);font:700 26px var(--display);color:var(--saffron)}
+.slide.active .take li{animation:rise .5s ease both;animation-delay:calc(var(--i) * .12s)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.foot{margin-top:28px;color:var(--muted);font:400 13px/1.6 var(--mono)}
+
+/* Bottom nav */
+.bottomnav{position:fixed;bottom:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,40px);background:rgba(11,22,32,.92);border-top:1px solid var(--line);z-index:10}
+.bottomnav .title{font:600 14px var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 12px}
+.navbtns{display:flex;gap:8px}
+
+/* Quiz */
+.quiz{display:flex;flex-direction:column;gap:16px}
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.q-card h3{font-size:20px;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:700px){.opts{grid-template-columns:1fr}}
+.opt{all:unset;box-sizing:border-box;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);cursor:pointer;font-size:16px;transition:border-color .2s,background .2s}
+.opt:hover:not([disabled]){border-color:#3A6584}
+.opt:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--mint);background:rgba(127,209,176,.12)}
+.opt.wrong{border-color:var(--coral);background:rgba(232,131,106,.12)}
+.fb{margin-top:12px;font-size:15px;color:var(--muted);min-height:1em}
+.fb b{color:var(--mint)}
+.fb.no b{color:var(--coral)}
+.quiz-result{margin-top:12px;padding:26px;border-radius:16px;background:var(--card-2);border:1px solid var(--saffron)}
+.quiz-result .score{font:700 clamp(34px,4vw,52px) var(--display);color:var(--saffron);margin-bottom:6px}
+.quiz-result p{margin-bottom:18px}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkyIiByeD0iMjMiIGZpbGw9IiMxMDM4MmUiIHN0cm9rZT0iI2U5YmM2NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTE2IDM1IDQ4IDE3IDgwIDM1WiIgZmlsbD0iI2U5YmM2NSIvPjxwYXRoIGQ9Ik0yMyA0MmgxMHYyN0gyM3ptMjAgMGgxMHYyN0g0M3ptMjAgMGgxMHYyN0g2M3pNMTYgNzNoNjR2N0gxNnoiIGZpbGw9IiNlOWJjNjUiLz48cGF0aCBkPSJtMTkgNjUgMjMtMTUgMTIgNyAyNC0yNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTAzODJlIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Im0xOSA2NSAyMy0xNSAxMiA3IDI0LTI1bS0xMyAwaDEzdjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNmYyY2EiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"></head>
+<body>
+
+<header class="topbar">
+  <div class="brand" style="display:flex;align-items:center;gap:9px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkyIiByeD0iMjMiIGZpbGw9IiMxMDM4MmUiIHN0cm9rZT0iI2U5YmM2NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTE2IDM1IDQ4IDE3IDgwIDM1WiIgZmlsbD0iI2U5YmM2NSIvPjxwYXRoIGQ9Ik0yMyA0MmgxMHYyN0gyM3ptMjAgMGgxMHYyN0g0M3ptMjAgMGgxMHYyN0g2M3pNMTYgNzNoNjR2N0gxNnoiIGZpbGw9IiNlOWJjNjUiLz48cGF0aCBkPSJtMTkgNjUgMjMtMTUgMTIgNyAyNC0yNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTAzODJlIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Im0xOSA2NSAyMy0xNSAxMiA3IDI0LTI1bS0xMyAwaDEzdjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNmYyY2EiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+" alt="Bankai of Banking logo" width="34" height="34" style="display:inline-block;vertical-align:middle;flex:none"><span style="color:inherit">Bankai of <span>Banking</span></span></div>
+  <div class="count" id="count">1 / 1</div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<nav class="dots" id="dots" aria-label="Slides"></nav>
+
+<main class="deck" id="deck">
+
+  <!-- 1. COVER -->
+  <section class="slide" id="cover" data-title="Cover">
+    <div class="wrap">
+      <span class="kicker">Economics · Sustainability · Decisions</span>
+      <h1>Growth that <span class="hl">lasts.</span></h1>
+      <p class="lede" style="margin-top:22px">A friendly tour of how economies work, how sustainable projects help them, how stock prices move, and how to make better money choices. It ends with your Bankai of Banking simulator.</p>
+      <div class="cover-chips">
+        <span class="chip">Real examples</span><span class="chip">Economic forces</span><span class="chip">Stock market</span><span class="chip">Smart decisions</span>
+      </div>
+      <div class="cta-row">
+        <button class="btn solid" data-go="roadmap">Start the tour</button>
+        <span class="hint">Use ← → keys, swipe, or the dots</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MAP -->
+  <section class="slide" id="roadmap" data-title="Roadmap">
+    <div class="wrap">
+      <span class="kicker">Today's map</span>
+      <h2>What we will explore</h2>
+      <p class="lede">Six short parts. Tap any card to jump straight there.</p>
+      <div class="grid3">
+        <button class="card map-card" data-go="economy"><span class="num">01</span><h3>The basics</h3><p>What an economy is, and what "sustainable" really means.</p></button>
+        <button class="card map-card" data-go="examples"><span class="num">02</span><h3>Real examples</h3><p>Sustainable activities in India and how they help the economy.</p></button>
+        <button class="card map-card" data-go="change"><span class="num">03</span><h3>Change and forces</h3><p>Why economies move, and what drives them underneath.</p></button>
+        <button class="card map-card" data-go="stock-explain"><span class="num">04</span><h3>The stock market</h3><p>How share prices work, then a model you can play with.</p></button>
+        <button class="card map-card" data-go="decide"><span class="num">05</span><h3>Better decisions</h3><p>A simple 5-step checklist for money choices.</p></button>
+        <button class="card map-card" data-go="simulator"><span class="num">06</span><h3>Bankai of Banking lessons</h3><p>How one year works in the simulator, and smart moves.</p></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ECONOMY LOOP -->
+  <section class="slide" id="economy" data-title="The economy loop">
+    <div class="wrap">
+      <span class="kicker">Step 1 · The basics</span>
+      <h2>An economy is a loop: one person's spending is another's income</h2>
+      <p class="lede">When you buy a cup of tea, the money does not disappear. It becomes income for the seller, who then spends it too. Tap a box to see how each group fits in.</p>
+      <div class="loop-wrap">
+        <svg viewBox="0 0 420 380" role="img" aria-label="Households, businesses and government pass money around in a loop">
+          <path class="flow" d="M210 70 Q 330 120 320 250"/>
+          <path class="flow rev" d="M320 250 Q 210 340 100 250"/>
+          <path class="flow" d="M100 250 Q 90 120 210 70"/>
+          <g class="node" data-node="0" tabindex="0" role="button" aria-label="Households">
+            <circle cx="210" cy="70" r="52"/><text x="210" y="76" text-anchor="middle">Households</text>
+          </g>
+          <g class="node" data-node="1" tabindex="0" role="button" aria-label="Businesses">
+            <circle cx="320" cy="250" r="52"/><text x="320" y="256" text-anchor="middle">Businesses</text>
+          </g>
+          <g class="node" data-node="2" tabindex="0" role="button" aria-label="Government">
+            <circle cx="100" cy="250" r="52"/><text x="100" y="256" text-anchor="middle">Government</text>
+          </g>
+        </svg>
+        <div>
+          <div class="card detail" aria-live="polite">
+            <span class="tag">Tap a box</span>
+            <h3 id="nodeTitle">Households</h3>
+            <p id="nodeText">People work, earn wages and spend on food, rent and school fees.</p>
+          </div>
+          <div class="callout"><b>Why this matters:</b> if people stop spending, sellers earn less, they buy less from suppliers, and the slowdown spreads through the whole loop.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PILLARS -->
+  <section class="slide" id="pillars" data-title="Three pillars">
+    <div class="wrap">
+      <span class="kicker">Step 2 · What "sustainable" means</span>
+      <h2>Sustainable means three things work together</h2>
+      <p class="lede">An activity is sustainable only when it works for money, for people and for nature. If one of the three fails, the activity is not really sustainable. Tap a card to flip it.</p>
+      <div class="grid3">
+        <button class="flip" aria-pressed="false">
+          <div class="inner">
+            <div class="face front"><span class="big">01</span><div><h3>Economic</h3><p>Tap to see what it means</p></div></div>
+            <div class="face back"><div><h3>Economic</h3><p>It earns money and creates jobs that last beyond one season or one project.</p></div><span class="hintline">Tap to flip back</span></div>
+          </div>
+        </button>
+        <button class="flip" aria-pressed="false">
+          <div class="inner">
+            <div class="face front"><span class="big">02</span><div><h3>Social</h3><p>Tap to see what it means</p></div></div>
+            <div class="face back"><div><h3>Social</h3><p>It helps people live better, more fairly and with dignity.</p></div><span class="hintline">Tap to flip back</span></div>
+          </div>
+        </button>
+        <button class="flip" aria-pressed="false">
+          <div class="inner">
+            <div class="face front"><span class="big">03</span><div><h3>Environmental</h3><p>Tap to see what it means</p></div></div>
+            <div class="face back"><div><h3>Environmental</h3><p>It protects air, water, land and climate for future generations.</p></div><span class="hintline">Tap to flip back</span></div>
+          </div>
+        </button>
+      </div>
+      <div class="callout"><b>Simple test:</b> if an activity makes money today but damages the health of the next generation or their land, it is not truly sustainable.</div>
+    </div>
+  </section>
+
+  <!-- 5. EXAMPLES -->
+  <section class="slide" id="examples" data-title="Real-life examples">
+    <div class="wrap top">
+      <span class="kicker">Step 3 · Real-life examples in India</span>
+      <h2>Sustainable activities that work</h2>
+      <p class="lede">Each card shows a real activity, where it happens, and what it does for jobs, money or nature. Use the filters to focus on one type.</p>
+      <div class="filters" role="group" aria-label="Filter examples">
+        <button class="btn on" data-filter="all" aria-pressed="true">All</button>
+        <button class="btn" data-filter="energy" aria-pressed="false">Energy</button>
+        <button class="btn" data-filter="farm" aria-pressed="false">Farming</button>
+        <button class="btn" data-filter="transport" aria-pressed="false">Transport</button>
+        <button class="btn" data-filter="welfare" aria-pressed="false">Welfare</button>
+        <button class="btn" data-filter="coop" aria-pressed="false">Cooperatives</button>
+      </div>
+      <div class="grid3" id="exGrid">
+        <article class="ex" data-cat="energy"><span class="cat">Energy</span><h3>Solar parks</h3><span class="where">Bhadla Solar Park, Rajasthan</span><p>Solar plants produce clean electricity and need many workers to build and run them.</p><span class="gain">Helps: jobs, cleaner air, less fuel imported</span></article>
+        <article class="ex" data-cat="farm"><span class="cat">Farming</span><h3>Organic state</h3><span class="where">Sikkim, declared fully organic in 2016</span><p>Farmers avoid chemical inputs, so the soil stays healthy and the produce can sell at a premium.</p><span class="gain">Helps: farm incomes, soil, tourism appeal</span></article>
+        <article class="ex" data-cat="coop"><span class="cat">Cooperatives</span><h3>Dairy cooperatives</h3><span class="where">Amul, Gujarat</span><p>Farmers own the processing together, so more of the price reaches them.</p><span class="gain">Helps: fairer prices for farmers</span></article>
+        <article class="ex" data-cat="transport"><span class="cat">Transport</span><h3>Metro rail</h3><span class="where">Major Indian cities</span><p>Trains carry many people at once, so fewer cars and buses are needed on the roads.</p><span class="gain">Helps: faster commutes, less traffic and pollution</span></article>
+        <article class="ex" data-cat="welfare"><span class="cat">Welfare</span><h3>Ration shops</h3><span class="where">Public Distribution System</span><p>Eligible families buy basic food grains at subsidised prices from local shops.</p><span class="gain">Helps: steady food access, lower hunger risk</span></article>
+        <article class="ex" data-cat="welfare"><span class="cat">Welfare</span><h3>Rural work guarantee</h3><span class="where">MGNREGA</span><p>Rural families can get paid public work, which often builds ponds and village roads.</p><span class="gain">Helps: income support and useful village assets</span></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. IMPACTS -->
+  <section class="slide" id="impacts" data-title="Impacts">
+    <div class="wrap">
+      <span class="kicker">Step 4 · Impacts on the economy</span>
+      <h2>Good choices often cost money first and pay back later</h2>
+      <p class="lede">Tap a row to see the trade-off. The short-term cost comes first. The long-term payoff arrives later.</p>
+      <div class="rows">
+        <div class="row">
+          <button aria-expanded="false"><span class="t">Solar power</span><span class="c">Big upfront investment</span><span class="p">Cheaper, cleaner energy for decades</span><span class="chev">›</span></button>
+          <div class="panel"><div class="bars">
+            <div class="bar-l">Short-term cost<div class="bar c"><i data-w="85"></i></div></div>
+            <div class="bar-l">Long-term payoff<div class="bar p"><i data-w="70"></i></div></div>
+          </div></div>
+        </div>
+        <div class="row">
+          <button aria-expanded="false"><span class="t">Pollution rules</span><span class="c">Factories may cut output at first</span><span class="p">Healthier workers and fewer sick days</span><span class="chev">›</span></button>
+          <div class="panel"><div class="bars">
+            <div class="bar-l">Short-term cost<div class="bar c"><i data-w="45"></i></div></div>
+            <div class="bar-l">Long-term payoff<div class="bar p"><i data-w="80"></i></div></div>
+          </div></div>
+        </div>
+        <div class="row">
+          <button aria-expanded="false"><span class="t">Public healthcare</span><span class="c">Needs steady yearly funding</span><span class="p">A stronger, more productive workforce</span><span class="chev">›</span></button>
+          <div class="panel"><div class="bars">
+            <div class="bar-l">Short-term cost<div class="bar c"><i data-w="60"></i></div></div>
+            <div class="bar-l">Long-term payoff<div class="bar p"><i data-w="78"></i></div></div>
+          </div></div>
+        </div>
+        <div class="row">
+          <button aria-expanded="false"><span class="t">Minimum wages</span><span class="c">Some firms may hire fewer people</span><span class="p">More buying power for working families</span><span class="chev">›</span></button>
+          <div class="panel"><div class="bars">
+            <div class="bar-l">Short-term cost<div class="bar c"><i data-w="50"></i></div></div>
+            <div class="bar-l">Long-term payoff<div class="bar p"><i data-w="62"></i></div></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="callout"><b>Key word: externality.</b> When a factory's smoke harms people who did not agree to it, economists call that cost an externality. The market often ignores it, so rules are needed.</div>
+      <p class="note">Bar lengths are illustrative, to show the shape of each trade-off. They are not measured data.</p>
+    </div>
+  </section>
+
+  <!-- 7. CHANGE -->
+  <section class="slide" id="change" data-title="How economies change">
+    <div class="wrap">
+      <span class="kicker">Step 5 · How economies change</span>
+      <h2>Economies never stay still</h2>
+      <p class="lede">Four main forces push economies to change. Shocks hit suddenly, policy is chosen, technology improves slowly, and confidence rises and falls with people's mood.</p>
+      <div class="grid3">
+        <div class="card"><span class="tag">Shocks</span><h3>Sudden events</h3><p>A bad monsoon, a pandemic or a sudden oil price jump can hit everyone at once.</p></div>
+        <div class="card"><span class="tag">Policy</span><h3>Rules and money</h3><p>Taxes, subsidies and new rules change what pays off and what does not.</p></div>
+        <div class="card"><span class="tag">Technology</span><h3>Better tools</h3><p>New tools, like digital payments or better seeds, let each worker produce more over time.</p></div>
+      </div>
+      <div class="grid2" style="margin-top:34px;align-items:start">
+        <div>
+          <h3 style="margin-bottom:14px">Play the chain reaction</h3>
+          <p class="muted">One shock can set off many changes. Press the button to watch a bad monsoon spread through the economy, one step at a time.</p>
+          <button class="btn solid" id="chainBtn" aria-pressed="false" style="margin-top:10px">Bad monsoon hits</button>
+        </div>
+        <div class="chain" id="chain" aria-live="polite">
+          <div class="link" data-step="0"><b>1</b>Farm output falls</div>
+          <div class="link" data-step="1"><b>2</b>Food supply gets tight, so prices rise</div>
+          <div class="link" data-step="2"><b>3</b>Poorer families cut back on other spending</div>
+          <div class="link" data-step="3"><b>4</b>Government steps in with food support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FACTORS -->
+  <section class="slide" id="factors" data-title="Hidden factors">
+    <div class="wrap">
+      <span class="kicker">Step 6 · Factors underneath</span>
+      <h2>Six forces decide how far an economy can grow</h2>
+      <p class="lede">These forces change slowly, but they set the limits. Think of them as the soil under a plant: you cannot see them, yet they decide how tall it grows.</p>
+      <div class="grid3">
+        <div class="card factor"><span class="ix">01</span><div><h3>Education and skills</h3><p>Skilled workers earn more and can build better things.</p></div></div>
+        <div class="card factor"><span class="ix">02</span><div><h3>Infrastructure</h3><p>Roads, power and water let businesses reach their customers.</p></div></div>
+        <div class="card factor"><span class="ix">03</span><div><h3>Natural resources</h3><p>Land, water, sunlight and forests set both limits and chances.</p></div></div>
+        <div class="card factor"><span class="ix">04</span><div><h3>Institutions</h3><p>Fair courts and clear rules help people trust deals and invest.</p></div></div>
+        <div class="card factor"><span class="ix">05</span><div><h3>Prices and trade</h3><p>Import duties and food prices decide who gains and who loses.</p></div></div>
+        <div class="card factor"><span class="ix">06</span><div><h3>Confidence</h3><p>When people expect good times, they invest and spend more.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. STOCK MARKET EXPLAINED -->
+  <section class="slide" id="stock-explain" data-title="How the stock market works">
+    <div class="wrap">
+      <span class="kicker">Step 7 · The stock market, explained</span>
+      <h2>How the stock market works</h2>
+      <p class="lede">The stock market is a place where people buy and sell small pieces of companies, called shares. Here is how it works, step by step.</p>
+      <div class="flow-steps">
+        <div class="card"><span class="tag">Step 1</span><h3>A company sells shares</h3><p>A share is a small piece of ownership. When a company sells shares, it raises money to grow.</p></div>
+        <div class="card"><span class="tag">Step 2</span><h3>People trade them</h3><p>Shares trade on exchanges like the BSE and the NSE. Every trade has a buyer and a seller who agree on a price.</p></div>
+        <div class="card"><span class="tag">Step 3</span><h3>Demand sets the price</h3><p>More buyers than sellers, and the price rises. More sellers than buyers, and it falls.</p></div>
+        <div class="card"><span class="tag">Step 4</span><h3>Expectations drive it</h3><p>Prices follow what people expect a company to earn in the future, not just what it earned yesterday.</p></div>
+      </div>
+      <div class="callout"><b>Like match tickets:</b> when a final match sells out fast, tickets cost more on the resale market. When fewer fans want them, the price drops. Share prices work in a similar way.</div>
+      <p class="note">You can earn from shares in two ways: the price can go up, and some companies pay dividends (a share of their profit). Prices can also fall, so you can lose money.</p>
+    </div>
+  </section>
+
+  <!-- 10. MOODS -->
+  <section class="slide" id="stock-mood" data-title="Bull, bear and bubble">
+    <div class="wrap">
+      <span class="kicker">Step 8 · Market moods</span>
+      <h2>Bull, bear and bubble: the market's moods</h2>
+      <p class="lede">Markets often move on mood as well as facts. These three words describe the big moods you will hear about on the news.</p>
+      <div class="mood-grid">
+        <div class="card mood" style="--c:var(--mint)"><span class="tag" style="color:var(--mint)">Bull market</span><h3>Prices rise</h3><p>Prices often climb 20% or more from a recent low. People feel confident and buy more.</p></div>
+        <div class="card mood" style="--c:var(--coral)"><span class="tag" style="color:var(--coral)">Bear market</span><h3>Prices fall</h3><p>Prices often drop 20% or more from a recent high. Fear takes over and people sell.</p></div>
+        <div class="card mood" style="--c:var(--saffron)"><span class="tag" style="color:var(--saffron)">Bubble</span><h3>Prices overshoot</h3><p>Prices climb far above what the company is really worth, because everyone is chasing quick gains.</p></div>
+      </div>
+      <div class="callout"><b>Remember:</b> the stock market is a mood ring for the economy, not the whole economy. It can rise while many families still struggle, and it can fall while the real economy is fine.</div>
+    </div>
+  </section>
+
+  <!-- 11. PRICE PRESSURE SLIDER -->
+  <section class="slide" id="stock-move" data-title="Share price pressure">
+    <div class="wrap">
+      <span class="kicker">Step 9 · Try it yourself</span>
+      <h2>Play with the three forces that move prices</h2>
+      <p class="lede">Now that you know how prices work, try the model. Three forces push a share price. Move the sliders and watch the pressure change.</p>
+      <div class="grid2" style="align-items:stretch">
+        <div class="panel-box">
+          <div class="ctrl">
+            <div>
+              <label for="sProfit">Expected profit outlook <output id="oProfit">0</output></label>
+              <span class="help">Higher means investors expect the company to earn more. This pushes prices up.</span>
+              <input type="range" id="sProfit" min="-5" max="5" step="1" value="0">
+            </div>
+            <div>
+              <label for="sRate">Interest rates <output id="oRate">6%</output></label>
+              <span class="help">Above 5%, fixed deposits and loans pay more, so some money leaves shares. This pulls prices down.</span>
+              <input type="range" id="sRate" min="0" max="10" step="0.5" value="6">
+            </div>
+            <div>
+              <label for="sMood">Investor mood and news <output id="oMood">0</output></label>
+              <span class="help">Good news makes people buy. Bad news makes them sell.</span>
+              <input type="range" id="sMood" min="-5" max="5" step="1" value="0">
+            </div>
+          </div>
+        </div>
+        <div class="panel-box" aria-live="polite">
+          <span class="kicker" style="margin-bottom:12px">The result</span>
+          <div class="verdict flat" id="verdict">Mixed or flat</div>
+          <div class="meter" aria-hidden="true"><div class="needle" id="needle" style="left:50%"></div></div>
+          <div class="meter-scale"><span>Down</span><span>Flat</span><span>Up</span></div>
+          <p class="muted" id="explain" style="margin-top:18px">Profit outlook helps, high interest rates pull prices down, and mood adds or removes push.</p>
+          <p class="note">Illustrative only. Real prices depend on many more things, and nobody can predict them reliably.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. DIVERSIFICATION -->
+  <section class="slide" id="stock-spread" data-title="Spread your money">
+    <div class="wrap">
+      <span class="kicker">Step 10 · Managing risk</span>
+      <h2>Do not put all your eggs in one basket</h2>
+      <p class="lede">If one company has a bad year, a single stock can fall a lot. Holding many different stocks softens that blow. Drag the slider to see how the risk changes.</p>
+      <div class="panel-box">
+        <div class="divbox">
+          <div>
+            <label for="sCount" class="hintline" style="display:block;margin-top:0">Number of different stocks: <output id="oCount" style="color:var(--saffron)">1</output></label>
+            <input type="range" id="sCount" min="1" max="10" step="1" value="1">
+            <p class="muted" style="margin-top:18px">More stocks means less risk from any single company. But your gains also get shared out across more holdings, so one big winner helps less.</p>
+          </div>
+          <div>
+            <div class="stack" id="stack" aria-hidden="true"><i></i></div>
+            <p class="hintline" style="margin:16px 0 6px">Illustrative risk index: <span id="oRisk" style="color:var(--saffron)">100</span> out of 100</p>
+            <div class="risk-bar"><i id="riskFill" style="width:100%"></i></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Illustrative only. Real risk depends on how closely the stocks move together. Stocks in the same industry often move together.</p>
+    </div>
+  </section>
+
+  <!-- 13. DECISIONS -->
+  <section class="slide" id="decide" data-title="Smart decisions">
+    <div class="wrap">
+      <span class="kicker">Step 11 · Smart financial decisions</span>
+      <h2>A 5-step checklist for money choices</h2>
+      <p class="lede">Use this checklist before you spend or borrow. Tap a step on the left, or press Next to go through all five.</p>
+      <div class="grid2" style="align-items:stretch">
+        <div class="steps" role="tablist" aria-label="Checklist steps" id="stepList"></div>
+        <div class="panel-box decide-panel" aria-live="polite">
+          <span class="kicker" id="decKick" style="margin-bottom:0"></span>
+          <div class="q" id="decQ"></div>
+          <p class="tip" id="decTip"></p>
+          <div class="progress-steps" id="decBar"></div>
+          <div class="decide-nav">
+            <button class="btn" id="decPrev">Previous</button>
+            <button class="btn solid" id="decNext">Next step</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. SIMULATOR -->
+  <section class="slide" id="simulator" data-title="Bankai of Banking simulator">
+    <div class="wrap">
+      <span class="kicker">Step 12 · Your Bankai of Banking simulator</span>
+      <h2>How one year works in the simulator</h2>
+      <p class="lede">Every year runs in the same order: you act, the numbers update, and then the people react. Two calculators below show how small numbers add up.</p>
+      <div class="sim-flow">
+        <div class="card"><span class="tag">1 · You act</span><h3>Pick a move</h3><p>Build a school, open a solar plant, change a tax, or borrow money.</p></div>
+        <span class="arr">→</span>
+        <div class="card"><span class="tag">2 · Numbers update</span><h3>Indicators change</h3><p>GDP, jobs, food, pollution, happiness and inequality are recalculated.</p></div>
+        <span class="arr">→</span>
+        <div class="card"><span class="tag">3 · People react</span><h3>The valley responds</h3><p>Population moves in or out, and tax income changes with output.</p></div>
+      </div>
+
+      <div class="grid2" style="margin-top:34px;align-items:stretch">
+        <div class="panel-box">
+          <h3 style="margin-bottom:6px">Debt cost calculator</h3>
+          <p class="muted" style="margin-bottom:18px">Debt is like a loan. Each year, the treasury pays 5% of the debt as interest. The more you borrow, the more it costs every year.</p>
+          <label for="sDebt" class="hintline" style="display:block;margin-top:0">Public debt: <output id="oDebt" style="color:var(--saffron)">150 units</output></label>
+          <input type="range" id="sDebt" min="0" max="300" step="5" value="150">
+          <div class="calc-out" id="outDebt">7.5 units per year</div>
+          <p class="calc-line" id="lineDebt">150 × 5% = 7.5</p>
+        </div>
+        <div class="panel-box">
+          <h3 style="margin-bottom:6px">Tax rate and prices</h3>
+          <p class="muted" style="margin-bottom:18px">Higher taxes can push prices up. In the simulator, a tax rate above 16% raises the price index, and each point above 16 adds one point.</p>
+          <label for="sTax" class="hintline" style="display:block;margin-top:0">Tax rate: <output id="oTax" style="color:var(--saffron)">16%</output></label>
+          <input type="range" id="sTax" min="6" max="30" step="1" value="16">
+          <div class="calc-out" id="outTax">Price index 100</div>
+          <p class="calc-line" id="lineTax">100 + (16 − 16) = 100</p>
+        </div>
+      </div>
+      <p class="note">Simulator figures are simulated units and indices, not real currency or percentages.</p>
+    </div>
+  </section>
+
+  <!-- 15. MOVES -->
+  <section class="slide" id="moves" data-title="Smart moves and traps">
+    <div class="wrap">
+      <span class="kicker">Step 13 · Strategy</span>
+      <h2>Smart moves and common traps</h2>
+      <p class="lede">A good move fixes the real bottleneck. A trap looks helpful but creates a bigger problem later. Switch tabs to compare.</p>
+      <div class="tabs" role="tablist" aria-label="Strategy">
+        <button class="btn on" role="tab" aria-selected="true" data-tab="smart">Smart moves</button>
+        <button class="btn" role="tab" aria-selected="false" data-tab="traps">Common traps</button>
+      </div>
+      <ul class="checks tabpanel" id="tab-smart" role="tabpanel">
+        <li>Build roads and schools early.<span>Investors only arrive when infrastructure plus education reaches 4 or more.</span></li>
+        <li>Fix food shortages quickly.<span>Hungry households look for better places to live, so people leave.</span></li>
+        <li>Add solar and pollution rules before a big factory push.<span>Clean energy and clean air make growth last longer.</span></li>
+      </ul>
+      <ul class="checks traps tabpanel" id="tab-traps" role="tabpanel" hidden>
+        <li>Borrowing for everyday spending.<span>Debt keeps costing 5% a year, but spending does not build anything that earns back.</span></li>
+        <li>Opening factories without clean-air rules.<span>Pollution above 14 starts reducing how many people want to live here.</span></li>
+        <li>Raising import duties.<span>Each duty step pushes prices up, so families pay more for goods.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 16. QUIZ -->
+  <section class="slide" id="quiz" data-title="Quiz">
+    <div class="wrap">
+      <span class="kicker">Step 14 · Quiz time</span>
+      <h2>Test what you learned</h2>
+      <p class="lede">Six quick questions. Pick an answer and you will see why it is right or wrong.</p>
+      <div class="quiz" id="quizBox"></div>
+      <div class="quiz-result" id="quizResult" hidden>
+        <div class="score" id="scoreTxt"></div>
+        <p class="muted" id="scoreMsg"></p>
+        <button class="btn solid" id="quizRestart">Try again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. TAKEAWAYS -->
+  <section class="slide" id="takeaways" data-title="Takeaways">
+    <div class="wrap">
+      <span class="kicker">Wrap-up</span>
+      <h2>Five big takeaways</h2>
+      <ol class="take">
+        <li style="--i:0">Sustainable activities must work for money, people and nature together.</li>
+        <li style="--i:1">Economies change through shocks, policy, technology and confidence.</li>
+        <li style="--i:2">Share prices follow expected profit, interest rates and investor mood.</li>
+        <li style="--i:3">Good decisions start with the real bottleneck, not the loudest demand.</li>
+        <li style="--i:4">In the simulator, balance growth with pollution, food and debt.</li>
+      </ol>
+      <p class="foot">This page is for learning, not personal financial advice. Simulator figures are simulated units and indices.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottomnav" aria-label="Slide controls">
+  <div class="navbtns">
+    <button class="btn" id="prev" aria-label="Previous slide">← Prev</button>
+    <button class="btn" id="next" aria-label="Next slide">Next →</button>
+  </div>
+  <div class="title" id="title"></div>
+</nav>
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const n = slides.length;
+  const countEl = document.getElementById('count');
+  const progEl = document.getElementById('progress');
+  const titleEl = document.getElementById('title');
+  const dotsEl = document.getElementById('dots');
+  let idx = 0;
+
+  countEl.textContent = '1 / ' + n;
+
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', s.dataset.title);
+    b.title = s.dataset.title;
+    b.addEventListener('click', () => show(i));
+    dotsEl.appendChild(b);
+  });
+
+  function show(i, push){
+    i = Math.max(0, Math.min(n - 1, i));
+    slides.forEach((s, k) => {
+      s.classList.toggle('active', k === i);
+      s.setAttribute('aria-hidden', k !== i ? 'true' : 'false');
+    });
+    idx = i;
+    countEl.textContent = (i + 1) + ' / ' + n;
+    titleEl.textContent = slides[i].dataset.title;
+    progEl.style.width = (n > 1 ? (i / (n - 1)) * 100 : 100) + '%';
+    Array.from(dotsEl.children).forEach((d, k) => d.classList.toggle('on', k === i));
+    slides[i].scrollTop = 0;
+    if (push !== false) {
+      try { history.replaceState(null, '', '#' + slides[i].id); } catch (e) {}
+    }
+  }
+
+  function indexOfId(id){ return slides.findIndex(s => s.id === id); }
+
+  document.getElementById('prev').addEventListener('click', () => show(idx - 1));
+  document.getElementById('next').addEventListener('click', () => show(idx + 1));
+  document.querySelectorAll('[data-go]').forEach(el => {
+    el.addEventListener('click', () => show(indexOfId(el.dataset.go)));
+  });
+
+  // Keyboard navigation (sliders keep their own arrow keys)
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    const isRange = e.target && e.target.type === 'range';
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      if (isRange && e.key === 'ArrowRight') return;
+      if (tag === 'INPUT' && !isRange) return;
+      e.preventDefault(); show(idx + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (isRange && e.key === 'ArrowLeft') return;
+      if (tag === 'INPUT' && !isRange) return;
+      e.preventDefault(); show(idx - 1);
+    } else if (e.key === 'Home') { show(0); }
+    else if (e.key === 'End') { show(n - 1); }
+  });
+
+  // Swipe
+  let tx = null, ty = null;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+  document.addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(idx + (dx < 0 ? 1 : -1));
+    tx = null;
+  }, {passive: true});
+
+  window.addEventListener('hashchange', () => {
+    const i = indexOfId(location.hash.slice(1));
+    if (i >= 0 && i !== idx) show(i, false);
+  });
+
+  // ---- Economy loop nodes ----
+  const nodeInfo = [
+    {t:'Households', x:'People work, earn wages, and spend on food, rent and school fees. Their spending is income for businesses.'},
+    {t:'Businesses', x:'Firms hire workers, make goods and services, and earn profit. The wages they pay become household income.'},
+    {t:'Government', x:'Collects taxes, builds roads and schools, and runs welfare schemes. It sends money back into the loop.'}
+  ];
+  const nodes = Array.from(document.querySelectorAll('.node'));
+  function pickNode(i){
+    nodes.forEach((g, k) => g.classList.toggle('on', k === i));
+    document.getElementById('nodeTitle').textContent = nodeInfo[i].t;
+    document.getElementById('nodeText').textContent = nodeInfo[i].x;
+  }
+  nodes.forEach((g, k) => {
+    g.addEventListener('click', () => pickNode(k));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickNode(k); } });
+  });
+  pickNode(0);
+
+  // ---- Flip cards ----
+  document.querySelectorAll('.flip').forEach(b => {
+    b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+
+  // ---- Filters ----
+  document.querySelectorAll('[data-filter]').forEach(b => {
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach(o => {
+        const on = o === b;
+        o.classList.toggle('on', on);
+        o.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('#exGrid .ex').forEach(c => {
+        c.hidden = !(f === 'all' || c.dataset.cat === f);
+      });
+    });
+  });
+
+  // ---- Impact rows ----
+  document.querySelectorAll('.row').forEach(row => {
+    const btn = row.querySelector('button');
+    const bars = row.querySelectorAll('.bar i');
+    btn.addEventListener('click', () => {
+      if (row.hasAttribute('data-open')) {
+        row.removeAttribute('data-open'); btn.setAttribute('aria-expanded', 'false');
+        bars.forEach(i => i.style.width = '0');
+      } else {
+        row.setAttribute('data-open', ''); btn.setAttribute('aria-expanded', 'true');
+        bars.forEach(i => { i.style.width = '0'; requestAnimationFrame(() => i.style.width = i.dataset.w + '%'); });
+      }
+    });
+  });
+
+  // ---- Monsoon chain ----
+  const chainBtn = document.getElementById('chainBtn');
+  const links = Array.from(document.querySelectorAll('#chain .link'));
+  let chainTimers = [];
+  chainBtn.addEventListener('click', () => {
+    const on = chainBtn.getAttribute('aria-pressed') === 'true';
+    chainTimers.forEach(clearTimeout); chainTimers = [];
+    links.forEach(l => l.classList.remove('on'));
+    if (on) { chainBtn.setAttribute('aria-pressed', 'false'); return; }
+    chainBtn.setAttribute('aria-pressed', 'true');
+    links.forEach((l, k) => { chainTimers.push(setTimeout(() => l.classList.add('on'), 450 * (k + 1))); });
+  });
+
+  // ---- Stock pressure model ----
+  const sP = document.getElementById('sProfit'), sR = document.getElementById('sRate'), sM = document.getElementById('sMood');
+  function updateStock(){
+    const p = +sP.value, r = +sR.value, m = +sM.value;
+    document.getElementById('oProfit').textContent = (p > 0 ? '+' : '') + p;
+    document.getElementById('oRate').textContent = r + '%';
+    document.getElementById('oMood').textContent = (m > 0 ? '+' : '') + m;
+    const score = p - (r - 5) * 0.8 + m * 0.6; // illustrative weights
+    const pos = Math.max(0, Math.min(100, ((score + 12) / 24) * 100));
+    document.getElementById('needle').style.left = pos + '%';
+    const v = document.getElementById('verdict');
+    if (score >= 2) { v.textContent = 'Upward pressure'; v.className = 'verdict up'; }
+    else if (score <= -2) { v.textContent = 'Downward pressure'; v.className = 'verdict down'; }
+    else { v.textContent = 'Mixed or flat'; v.className = 'verdict flat'; }
+    const bits = [];
+    bits.push(p > 0 ? 'A good profit outlook lifts prices.' : p < 0 ? 'A weak profit outlook pulls prices down.' : 'Profit outlook is neutral.');
+    bits.push(r > 5 ? 'Rates above 5% make shares less attractive.' : r < 5 ? 'Low rates make shares more attractive.' : 'Rates at 5% are neutral.');
+    bits.push(m > 0 ? 'Good news lifts mood.' : m < 0 ? 'Bad news weighs on mood.' : 'Mood is neutral.');
+    document.getElementById('explain').textContent = bits.join(' ');
+  }
+  [sP, sR, sM].forEach(s => s.addEventListener('input', updateStock));
+  updateStock();
+
+  // ---- Diversification ----
+  const sC = document.getElementById('sCount');
+  const stack = document.getElementById('stack');
+  for (let k = 1; k < 10; k++) stack.appendChild(document.createElement('i'));
+  function updateDiv(){
+    const c = +sC.value;
+    document.getElementById('oCount').textContent = c;
+    Array.from(stack.children).forEach((el, k) => el.classList.toggle('off', k >= c));
+    const risk = Math.round(100 / Math.sqrt(c));
+    document.getElementById('oRisk').textContent = risk;
+    document.getElementById('riskFill').style.width = risk + '%';
+  }
+  sC.addEventListener('input', updateDiv);
+  updateDiv();
+
+  // ---- Decision checklist ----
+  const steps = [
+    {l:'Find the bottleneck', q:'What one thing is holding us back right now?', t:'Name the single limit first. Spending on something that is not the bottleneck wastes money.'},
+    {l:'Check the cost', q:'Can we afford it without breaking something else?', t:'Compare the cost with what else the money could do, and keep a safety buffer for surprises.'},
+    {l:'Check the timing', q:'Does it pay off this year, or over ten years?', t:'Quick wins feel good, but long-term assets, like a school or a clean power plant, often do more for growth.'},
+    {l:'Check side effects', q:'Who gains, who loses, and what about pollution or inequality?', t:'Costs that land on other people, like pollution, are real costs even if they do not show in your budget.'},
+    {l:'Start small, then measure', q:'Did the numbers improve? What should change next year?', t:'Try a smaller version, check the results, and then scale up or adjust.'}
+  ];
+  let cur = 0;
+  const list = document.getElementById('stepList');
+  const bar = document.getElementById('decBar');
+  steps.forEach((s, k) => {
+    const b = document.createElement('button');
+    b.className = 'step';
+    b.setAttribute('role', 'tab');
+    b.innerHTML = '<span class="n">0' + (k + 1) + '</span><span class="lbl"></span>';
+    b.querySelector('.lbl').textContent = s.l;
+    b.addEventListener('click', () => setStep(k));
+    list.appendChild(b);
+    bar.appendChild(document.createElement('i'));
+  });
+  function setStep(k){
+    cur = k;
+    Array.from(list.children).forEach((b, j) => b.setAttribute('aria-selected', j === k ? 'true' : 'false'));
+    Array.from(bar.children).forEach((seg, j) => seg.classList.toggle('done', j <= k));
+    document.getElementById('decKick').textContent = 'Step ' + (k + 1) + ' of 5';
+    document.getElementById('decQ').textContent = steps[k].q;
+    document.getElementById('decTip').textContent = steps[k].t;
+    document.getElementById('decPrev').disabled = k === 0;
+    document.getElementById('decNext').textContent = k === steps.length - 1 ? 'Start over' : 'Next step';
+  }
+  document.getElementById('decPrev').addEventListener('click', () => setStep(Math.max(0, cur - 1)));
+  document.getElementById('decNext').addEventListener('click', () => setStep(cur === steps.length - 1 ? 0 : cur + 1));
+  setStep(0);
+
+  // ---- Debt and tax calculators ----
+  const sD = document.getElementById('sDebt');
+  function updateDebt(){
+    const d = +sD.value;
+    const cost = Math.round(d * 0.05 * 10) / 10;
+    document.getElementById('oDebt').textContent = d + ' units';
+    document.getElementById('outDebt').textContent = cost + ' units per year';
+    document.getElementById('lineDebt').textContent = d + ' × 5% = ' + cost;
+  }
+  sD.addEventListener('input', updateDebt);
+  updateDebt();
+
+  const sT = document.getElementById('sTax');
+  function updateTax(){
+    const t = +sT.value;
+    const idxv = Math.round(100 + (t - 16));
+    document.getElementById('oTax').textContent = t + '%';
+    document.getElementById('outTax').textContent = 'Price index ' + idxv;
+    document.getElementById('lineTax').textContent = '100 + (' + t + ' − 16) = ' + idxv + (t === 16 ? ' (neutral)' : '');
+  }
+  sT.addEventListener('input', updateTax);
+  updateTax();
+
+  // ---- Strategy tabs ----
+  document.querySelectorAll('[data-tab]').forEach(b => {
+    b.addEventListener('click', () => {
+      const key = b.dataset.tab;
+      document.querySelectorAll('[data-tab]').forEach(o => {
+        const on = o === b;
+        o.classList.toggle('on', on);
+        o.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.getElementById('tab-smart').hidden = key !== 'smart';
+      document.getElementById('tab-traps').hidden = key !== 'traps';
+    });
+  });
+
+  // ---- Quiz ----
+  const QUIZ = [
+    {q:'A company sells new shares to raise money. Who receives that cash?', o:['The company','The stock exchange','The government','Nobody, it is a free gift'], a:0,
+     e:'When a company sells shares for the first time, the money goes to the company so it can grow. Later trades between investors give the company no new money.'},
+    {q:'More buyers than sellers want a share. What usually happens to its price?', o:['It rises','It falls','It stays exactly the same','Trading stops'], a:0,
+     e:'When demand is higher than supply, buyers compete and push the price up.'},
+    {q:'Interest rates rise to 8%. What usually happens to the pressure on share prices?', o:['It pushes prices down','It pushes prices up','It has no effect ever','It only affects bonds'], a:0,
+     e:'Higher rates make fixed deposits and loans more attractive, so some money leaves shares. That pulls prices down.'},
+    {q:'Why do investors spread their money across many stocks?', o:['To reduce the damage if one company has a bad year','To guarantee a profit','To avoid paying any tax','To make prices rise'], a:0,
+     e:'Spreading money lowers the risk from any single company. It does not guarantee profit or protect you from a market-wide crash.'},
+    {q:'A factory\'s smoke harms nearby families who never agreed to it. What is this cost called?', o:['An externality','A dividend','An interest rate','A bonus'], a:0,
+     e:'An externality is a cost that falls on people outside the deal. The market often ignores it, so rules are needed.'},
+    {q:'In the simulator, you borrow 200 units of debt. About how much interest is paid each year?', o:['10 units','2 units','200 units','No interest at all'], a:0,
+     e:'The simulator charges 5% of outstanding debt each year. 5% of 200 is 10 units.'}
+  ];
+  const quizBox = document.getElementById('quizBox');
+  const quizResult = document.getElementById('quizResult');
+  let answered = 0, score = 0;
+  function showResult(){
+    document.getElementById('scoreTxt').textContent = 'You got ' + score + ' of ' + QUIZ.length + ' right';
+    document.getElementById('scoreMsg').textContent = score === QUIZ.length
+      ? 'Brilliant. You are ready to play the simulator.'
+      : score >= 4 ? 'Great work. Revisit the slide behind any question you missed.'
+      : 'Good start. Go back through the lessons and try again.';
+    quizResult.hidden = false;
+  }
+  function renderQuiz(){
+    quizBox.innerHTML = '';
+    answered = 0; score = 0;
+    quizResult.hidden = true;
+    QUIZ.forEach((item, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      const h = document.createElement('h3');
+      h.textContent = (qi + 1) + '. ' + item.q;
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      const fb = document.createElement('div');
+      fb.className = 'fb';
+      fb.setAttribute('aria-live', 'polite');
+      const order = item.o.map((_, i) => i).sort(() => Math.random() - 0.5);
+      order.forEach(oi => {
+        const b = document.createElement('button');
+        b.className = 'opt';
+        b.dataset.idx = oi;
+        b.textContent = item.o[oi];
+        b.addEventListener('click', () => {
+          if (card.dataset.done) return;
+          card.dataset.done = '1';
+          answered++;
+          const ok = oi === item.a;
+          if (ok) score++;
+          Array.from(opts.children).forEach(x => {
+            const k = Number(x.dataset.idx);
+            x.disabled = true;
+            if (k === item.a) x.classList.add('right');
+            else if (k === oi) x.classList.add('wrong');
+          });
+          fb.className = 'fb' + (ok ? '' : ' no');
+          const lead = document.createElement('b');
+          lead.textContent = ok ? 'Correct. ' : 'Not quite. ';
+          fb.textContent = '';
+          fb.appendChild(lead);
+          fb.appendChild(document.createTextNode(item.e));
+          if (answered === QUIZ.length) showResult();
+        });
+        opts.appendChild(b);
+      });
+      card.append(h, opts, fb);
+      quizBox.appendChild(card);
+    });
+  }
+  document.getElementById('quizRestart').addEventListener('click', renderQuiz);
+  renderQuiz();
+
+  const start = indexOfId(location.hash.slice(1));
+  show(start >= 0 ? start : 0, false);
+})();
+</script>
+</body>
+</html>
